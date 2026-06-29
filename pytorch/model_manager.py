@@ -34,7 +34,7 @@ class ModelManager:
 
         load_path = path or ModelManager.MODEL_PATH
 
-        model = RetailForecastModel(input_size)
+        model = RetailForecastModel(input_size, hidden_size=32, num_layers=1)
 
         model.load_state_dict(
             torch.load(
@@ -104,7 +104,7 @@ class ModelManager:
 
         input_size = checkpoint["input_size"]
 
-        model = RetailForecastModel(input_size)
+        model = RetailForecastModel(input_size, hidden_size=32, num_layers=1)
 
         model.load_state_dict(checkpoint["model_state_dict"])
         optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
